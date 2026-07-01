@@ -1,15 +1,14 @@
 package ru.netology.repository;
 
-import org.springframework.stereotype.Repository;
-
-import ru.netology.exception.NotFoundException;
-import ru.netology.model.Post;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+
+import org.springframework.stereotype.Repository;
+
+import ru.netology.model.Post;
 
 @Repository
 public class PostRepository {
@@ -18,44 +17,23 @@ public class PostRepository {
     private final AtomicLong idCounter = new AtomicLong(0);
 
     public List<Post> all() {
-        final var result = new ArrayList<Post>();
-        for (Post post : posts.values()) {
-            if (!post.isRemoved()) {
-                result.add(post);
-            }
-        }
-        return result;
+        return new ArrayList<>(posts.values());
     }
 
     public Optional<Post> getById(long id) {
-        final var post = posts.get(id);
-        if (post == null || post.isRemoved()) {
-            return Optional.empty();
-        }
-        return Optional.of(post);
+        return Optional.ofNullable(posts.get(id));
     }
 
     public Post save(Post post) {
         if (post.getId() == 0) {
             long id = idCounter.incrementAndGet();
             post.setId(id);
-            posts.put(id, post);
-        } else {
-            final var existing = posts.get(post.getId());
-            if (existing == null || existing.isRemoved()) {
-                throw new NotFoundException("Post with id " + post.getId() + " not found");
-            }
-            post.setRemoved(existing.isRemoved());
-            posts.put(post.getId(), post);
         }
+        posts.put(post.getId(), post);
         return post;
     }
 
     public void removeById(long id) {
-        final var post = posts.get(id);
-        if (post == null) {
-            throw new NotFoundException("Post with id " + id + " not found");
-        }
-        post.setRemoved(true);
+        posts.remove(id);
     }
 }

@@ -4,7 +4,6 @@ public class Post {
 
     private long id;
     private String content;
-    private boolean removed;
 
     public Post() {
     }
@@ -28,13 +27,5 @@ public class Post {
 
     public void setContent(String content) {
         this.content = content;
-    }
-
-    public boolean isRemoved() {
-        return removed;
-    }
-
-    public void setRemoved(boolean removed) {
-        this.removed = removed;
     }
 }

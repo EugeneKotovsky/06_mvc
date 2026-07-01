@@ -1,12 +1,11 @@
 package ru.netology.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
-import ru.netology.exception.NotFoundException;
 import ru.netology.model.Post;
 import ru.netology.repository.PostRepository;
-
-import java.util.List;
 
 @Service
 public class PostService {
@@ -22,8 +21,7 @@ public class PostService {
     }
 
     public Post getById(long id) {
-        return repository.getById(id)
-                .orElseThrow(() -> new NotFoundException("Post with id " + id + " not found"));
+        return repository.getById(id).orElse(null);
     }
 
     public Post save(Post post) {
