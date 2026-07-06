@@ -45,7 +45,7 @@ public class PostRepository {
             if (existing == null || existing.isRemoved()) {
                 throw new NotFoundException("Post with id " + post.getId() + " not found");
             }
-            post.setRemoved(existing.isRemoved());
+            post.setRemoved(false);
             posts.put(post.getId(), post);
         }
         return post;
@@ -53,7 +53,7 @@ public class PostRepository {
 
     public void removeById(long id) {
         final var post = posts.get(id);
-        if (post == null) {
+        if (post == null || post.isRemoved()) {
             throw new NotFoundException("Post with id " + id + " not found");
         }
         post.setRemoved(true);
