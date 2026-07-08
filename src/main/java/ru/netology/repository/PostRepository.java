@@ -39,15 +39,18 @@ public class PostRepository {
         if (post.getId() == 0) {
             long id = idCounter.incrementAndGet();
             post.setId(id);
-            posts.put(id, post);
-        } else {
-            final var existing = posts.get(post.getId());
-            if (existing == null || existing.isRemoved()) {
-                throw new NotFoundException("Post with id " + post.getId() + " not found");
-            }
             post.setRemoved(false);
-            posts.put(post.getId(), post);
+            posts.put(id, post);
+            return post;
         }
+
+        final var existing = posts.get(post.getId());
+        if (existing == null || existing.isRemoved()) {
+            throw new NotFoundException("Post with id " + post.getId() + " not found");
+        }
+
+        post.setRemoved(false);
+        posts.put(post.getId(), post);
         return post;
     }
 

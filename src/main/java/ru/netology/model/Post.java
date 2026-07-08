@@ -1,9 +1,13 @@
 package ru.netology.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Post {
 
     private long id;
     private String content;
+
+    @JsonIgnore
     private boolean removed;
 
     public Post() {
