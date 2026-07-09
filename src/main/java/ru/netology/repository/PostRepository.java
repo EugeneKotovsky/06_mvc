@@ -14,6 +14,7 @@ import ru.netology.model.Post;
 public class PostRepository {
 
     private final ConcurrentHashMap<Long, Post> posts = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Long, Post> removedPosts = new ConcurrentHashMap<>();
     private final AtomicLong idCounter = new AtomicLong(0);
 
     public List<Post> all() {
@@ -29,11 +30,15 @@ public class PostRepository {
             long id = idCounter.incrementAndGet();
             post.setId(id);
         }
+        removedPosts.remove(post.getId());
         posts.put(post.getId(), post);
         return post;
     }
 
     public void removeById(long id) {
-        posts.remove(id);
+        Post removed = posts.remove(id);
+        if (removed != null) {
+            removedPosts.put(id, removed);
+        }
     }
 }
