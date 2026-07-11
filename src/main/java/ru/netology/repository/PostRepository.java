@@ -35,10 +35,12 @@ public class PostRepository {
         return post;
     }
 
-    public void removeById(long id) {
+    public boolean removeById(long id) {
         Post removed = posts.remove(id);
-        if (removed != null) {
-            removedPosts.put(id, removed);
+        if (removed == null) {
+            return false;
         }
+        removedPosts.put(id, removed);
+        return true;
     }
 }
